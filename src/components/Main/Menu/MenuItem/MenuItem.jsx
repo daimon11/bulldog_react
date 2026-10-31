@@ -21,7 +21,7 @@ export const MenuItem = (props) => {
     >
       <a
         className={style.menu__link}
-        href={`${href}.pdf`}
+        href={href}
         target="_blank"
         rel="noreferrer noopener">
         <picture>

@@ -1,4 +1,4 @@
-import React, {useState, useLayoutEffect} from 'react';
+import React, {useRef, useState, useLayoutEffect} from 'react';
 import style from '../Header.module.scss';
 
 import placeholderImage from '../../../img/placeholder.jpg';
@@ -9,6 +9,7 @@ import video from '../../../video/bulldogpub_murmansk.mp4';
 import videoMob from '../../../video/bulldogpub_murmansk_1000.webm';
 
 export const VideoContainer = () => {
+  const videoRef = useRef(null);
   const [videoSrc, setVideoSrc] = useState(video);
   const [isVideoPlaying, setIsVideoPlaying] = useState(true);
 
@@ -17,7 +18,6 @@ export const VideoContainer = () => {
       if (window.innerWidth <= 600) {
         setVideoSrc(videoMob);
         setIsVideoPlaying(false);
-        console.log('<600');
       } else {
         setVideoSrc(video);
       }
@@ -35,22 +35,59 @@ export const VideoContainer = () => {
 
     return () => {
       window.removeEventListener('resize', updateVideoSrc);
+      document.removeEventListener('touchstart', handleTouchStart);
+      window.removeEventListener('scroll', handleTouchStart);
+      document.removeEventListener('click', handleTouchStart);
     };
   }, []);
+
+  // Автозапуск не всегда срабатывает (медленная сеть, настройки браузера),
+  // поэтому запускаем видео явно и повторяем попытку после первого действия пользователя.
+  useLayoutEffect(() => {
+    if (!isVideoPlaying) return undefined;
+
+    const videoEl = videoRef.current;
+    if (!videoEl) return undefined;
+
+    videoEl.muted = true;
+
+    const tryPlay = () => {
+      if (videoEl.paused) {
+        const playPromise = videoEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      }
+    };
+
+    tryPlay();
+
+    document.addEventListener('touchstart', tryPlay, {passive: true});
+    document.addEventListener('click', tryPlay);
+    window.addEventListener('scroll', tryPlay, {passive: true});
+
+    return () => {
+      document.removeEventListener('touchstart', tryPlay);
+      document.removeEventListener('click', tryPlay);
+      window.removeEventListener('scroll', tryPlay);
+    };
+  }, [isVideoPlaying]);
 
   return (
     <div className={style.header__video_container}>
       {isVideoPlaying ? (
         <video
+          ref={videoRef}
           id="ID_of_video"
           className={style.header__video}
           autoPlay
           loop
           muted
           playsInline
-          poster
-          preload='none'
-          src={videoSrc}>
+          preload='auto'
+          poster={placeholderImage}
+          src={videoSrc}
+          onError={() => setIsVideoPlaying(false)}>
         </video>
       ) : (
         <picture>

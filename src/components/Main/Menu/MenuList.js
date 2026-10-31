@@ -32,6 +32,13 @@ import ImgPizzaAvif from '../../../img/pizza.avif';
 import ImgPizzaWebp600 from '../../../img/pizza_600.webp';
 import ImgPizzaAvif600 from '../../../img/pizza_600.avif';
 
+import PdfBeer from '../../../pdf/beer.pdf';
+import PdfMenu from '../../../pdf/menu.pdf';
+import PdfAlco from '../../../pdf/alco.pdf';
+import PdfLunches from '../../../pdf/lunches.pdf';
+import PdfSummermenu from '../../../pdf/summermenu.pdf';
+import PdfPizza from '../../../pdf/pizza.pdf';
+
 export const menuList = [
   {
     name: '20+ лучших сортов пенного на кранах',
@@ -40,7 +47,7 @@ export const menuList = [
     srcSetAvif: ImgBeerAvif,
     srcSetWebp600: ImgBeerWebp600,
     srcSetAvif600: ImgBeerAvif600,
-    href: 'static/media/beer.pdf',
+    href: PdfBeer,
     basic: true,
     desc: 'Изображение пива',
   },
@@ -51,7 +58,7 @@ export const menuList = [
     srcSetAvif: ImgMenuAvif,
     srcSetWebp600: ImgMenuWebp600,
     srcSetAvif600: ImgMenuAvif600,
-    href: 'static/media/menu.pdf',
+    href: PdfMenu,
     basic: true,
     desc: 'Изображение еды',
   },
@@ -60,7 +67,7 @@ export const menuList = [
     src: ImgAlco,
     srcSetWebp: ImgAlcoWebp,
     srcSetAvif: ImgAlcoAvif,
-    href: 'static/media/alco.pdf',
+    href: PdfAlco,
     basic: true,
     desc: 'Изображение коктейля',
   },
@@ -71,7 +78,7 @@ export const menuList = [
     srcSetAvif: ImgLunchAvif,
     srcSetWebp600: ImgLunchWebp600,
     srcSetAvif600: ImgLunchAvif600,
-    href: 'static/media/lunches.pdf',
+    href: PdfLunches,
     desc: 'Изображение стола с обедом',
   },
   {
@@ -81,7 +88,7 @@ export const menuList = [
     srcSetAvif: ImgBreakfastAvif,
     srcSetWebp600: ImgBreakfastWebp600,
     srcSetAvif600: ImgBreakfastAvif600,
-    href: 'static/media/summermenu.pdf',
+    href: PdfSummermenu,
     desc: 'Изображение стола с завтраком',
   },
   {
@@ -91,7 +98,7 @@ export const menuList = [
     srcSetAvif: ImgPizzaAvif,
     srcSetWebp600: ImgPizzaWebp600,
     srcSetAvif600: ImgPizzaAvif600,
-    href: 'static/media/pizza.pdf',
+    href: PdfPizza,
     desc: 'Изображение пиццы',
   },
 ];
