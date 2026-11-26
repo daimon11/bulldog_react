@@ -1,7 +1,5 @@
 import React, {useState, useEffect} from 'react';
 
-import Modal from 'react-modal';
-
 import {ToastContainer, toast} from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 
@@ -15,34 +13,19 @@ import {photos} from './PhotoItem/photoList';
 import {PhotoItem} from './PhotoItem/PhotoItem';
 
 import {Reveal} from '../../../UI/Reveal';
+import {PhotoModal} from '../../../UI/PhotoModal';
 
 export const About = () => {
   const [selectedPhoto, setSelectedPhoto] = useState('');
 
-  const [isZoomed, setIsZoomed] = useState(false);
-
-  const [isModalOpen, setIsModalOpen] = useState(false);
-
-  const handleImageClick = () => {
-    setIsZoomed(!isZoomed);
-  };
-
   const [isMobile, setIsMobile] = useState(window.innerWidth < 600);
 
   const handleIndexPhoto = (index) => {
-    // setIndexPhoto(index);
     setSelectedPhoto(photos[index].img);
   };
 
-
-  const openModal = () => {
-    setIsModalOpen(true);
-  };
-
   const closeModal = () => {
-    setIsModalOpen(false);
     setSelectedPhoto(null);
-    setIsZoomed(false);
   };
 
   const notify = () => {
@@ -95,7 +78,7 @@ export const About = () => {
       window.removeEventListener('resize', handleResize);
       document.body.style.overflow = 'auto';
     };
-  }, [isModalOpen]);
+  }, []);
 
   return <article
     className={style.about}>
@@ -157,44 +140,10 @@ export const About = () => {
 
     </div>
 
-    {selectedPhoto && (
-
-      <Modal
-        isOpen={openModal}
-        onRequestClose={closeModal}
-        contentLabel="Full Screen Photo"
-        style={{
-          overlay: {
-            backgroundColor: 'rgba(0, 0, 0, 0.5)',
-            zIndex: 3,
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-          },
-          content: {
-            inset: null,
-            margin: 'auto',
-            display: 'flex',
-            flexDirection: 'column',
-            justifyContent: 'center',
-            alignItems: 'center',
-            gap: '100px',
-            maxHeight: '100%'
-          }
-        }}
-      >
-        <img
-          src={selectedPhoto}
-          alt="Full Screen Photo"
-          onClick={handleImageClick}
-        />
-        <button
-          onClick={closeModal}
-          className={style.about__btnClose}
-        >Х</button>
-      </Modal>
-    )}
+    <PhotoModal
+      photo={selectedPhoto}
+      onClose={closeModal}
+      alt='Фотография интерьера паба' />
 
   </article >;
 };

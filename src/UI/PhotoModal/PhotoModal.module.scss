@@ -1,0 +1,133 @@
+@import '../../var.scss';
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  opacity: 0;
+  backdrop-filter: blur(0);
+  transition:
+    opacity 0.3s ease,
+    backdrop-filter 0.3s ease;
+}
+
+.overlayAfterOpen {
+  opacity: 1;
+  backdrop-filter: blur(8px);
+}
+
+.overlayBeforeClose {
+  opacity: 0;
+  backdrop-filter: blur(0);
+}
+
+.content {
+  max-width: min(1200px, 100%);
+  max-height: calc(100vh - 80px);
+  margin: 0;
+  opacity: 0;
+  outline: none;
+  transform: translateY(20px) scale(0.96);
+  transition:
+    opacity 0.22s ease,
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contentAfterOpen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.contentBeforeClose {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition-duration: 0.2s;
+}
+
+.image {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 80px);
+  object-fit: contain;
+  border-radius: 0;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.45);
+  cursor: zoom-in;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.imageZoomed {
+  transform: scale(1.1);
+  cursor: zoom-out;
+}
+
+.closeButton {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 0;
+  background: rgba(3, 8, 7, 0.8);
+  color: $white;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    color: $gold;
+    border-color: $gold;
+    transform: rotate(90deg);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $gold;
+    outline-offset: 3px;
+  }
+
+  svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    padding: 16px;
+  }
+
+  .content,
+  .image {
+    max-height: calc(100vh - 32px);
+  }
+
+  .closeButton {
+    top: 10px;
+    right: 10px;
+    background: rgba(3, 8, 7, 0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay,
+  .content,
+  .image,
+  .closeButton {
+    transition-duration: 0.01ms;
+  }
+}
