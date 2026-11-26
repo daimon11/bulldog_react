@@ -16,7 +16,7 @@ export const MenuItem = (props) => {
     desc} = props.data;
 
   return (
-    <li className={basic ?
+    <Reveal as='li' mode='block' className={basic ?
       style.menu__item :
       [style.menu__item, style.menu__item_opt].join(' ')}
     style={{maxWidth: '100%'}}
@@ -26,7 +26,7 @@ export const MenuItem = (props) => {
         href={href}
         target="_blank"
         rel="noreferrer noopener">
-        <Reveal as='picture' mode='block'>
+        <picture>
           <source srcSet={srcSetAvif} type='image/avif' />
           <source srcSet={srcSetWebp} type='image/webp' />
           {srcSetAvif600 && srcSetWebp600 && (
@@ -39,14 +39,14 @@ export const MenuItem = (props) => {
             src={src}
             className={style.menu__img}
             alt={desc} />
-        </Reveal>
-        <Reveal as='h3' delay={1}
+        </picture>
+        <h3
           className={basic ?
             style.menu__title_item :
             [style.menu__title_item,
-              style.menu__title_item_opt].join(' ')}>{name}</Reveal>
+              style.menu__title_item_opt].join(' ')}>{name}</h3>
       </a>
-    </li>
+    </Reveal>
   );
 };
 
