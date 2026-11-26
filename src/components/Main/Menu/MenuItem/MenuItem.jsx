@@ -1,6 +1,8 @@
 import style from '../Menu.module.scss';
 import PropTypes from 'prop-types';
 
+import {Reveal} from '../../../../UI/Reveal';
+
 export const MenuItem = (props) => {
   const {
     name,
@@ -24,7 +26,7 @@ export const MenuItem = (props) => {
         href={href}
         target="_blank"
         rel="noreferrer noopener">
-        <picture>
+        <Reveal as='picture' mode='block'>
           <source srcSet={srcSetAvif} type='image/avif' />
           <source srcSet={srcSetWebp} type='image/webp' />
           {srcSetAvif600 && srcSetWebp600 && (
@@ -37,12 +39,12 @@ export const MenuItem = (props) => {
             src={src}
             className={style.menu__img}
             alt={desc} />
-        </picture>
-        <h3
+        </Reveal>
+        <Reveal as='h3' delay={1}
           className={basic ?
             style.menu__title_item :
             [style.menu__title_item,
-              style.menu__title_item_opt].join(' ')}>{name}</h3>
+              style.menu__title_item_opt].join(' ')}>{name}</Reveal>
       </a>
     </li>
   );

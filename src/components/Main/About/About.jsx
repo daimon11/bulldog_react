@@ -14,6 +14,8 @@ import {photos} from './PhotoItem/photoList';
 
 import {PhotoItem} from './PhotoItem/PhotoItem';
 
+import {Reveal} from '../../../UI/Reveal';
+
 export const About = () => {
   const [selectedPhoto, setSelectedPhoto] = useState('');
 
@@ -100,21 +102,21 @@ export const About = () => {
     <div
       className='container'>
 
-      <h2 className='title_size_2'>О нас</h2>
+      <Reveal as='h2' className='title_size_2'>О нас</Reveal>
       <div className={style.about__wrapper}>
         <div
           className={style.about__description}>
           <div className={style.about__paragraf_wrapper}>
-            <p className={style.about__text}>
+            <Reveal className={style.about__text} delay={1}>
               Паб &quot;Бульдог&quot; в Мурманске - это ваше идеальное место для наслаждения спортивными трансляциями и изысканной кухней. Современные технологии и классический английский стиль создают уникальную атмосферу для дружеских встреч и романтических свиданий.
-            </p>
-            <p className={style.about__text}>
+            </Reveal>
+            <Reveal className={style.about__text} delay={2}>
               Спортивные трансляции на новом уровне. Наслаждайтесь каждым моментом игры на 8 больших экранах FullHD с современной стерео-системой в компании друзей.
-            </p>
+            </Reveal>
 
-            <p className={style.about__text}>
+            <Reveal className={style.about__text} delay={3}>
               Изысканная кухня и широкий ассортимент виски. Отведайте блюда, которые порадуют гурманов, и исследуйте самый большой выбор виски в городе. А специальное хранилище для пива гарантирует идеальный вкус и температуру напитков.
-            </p>
+            </Reveal>
           </div>
         </div>
 

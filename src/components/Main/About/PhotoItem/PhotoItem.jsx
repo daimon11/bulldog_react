@@ -4,15 +4,18 @@ import classNames from 'classnames';
 
 import style from '../About.module.scss';
 
+import {Reveal} from '../../../../UI/Reveal';
+
 export const PhotoItem = ({data, handleIndexPhoto, pos}) =>
-  <picture>
+  <Reveal as='picture' mode='block' delay={pos}>
     <source srcSet={data.imgAvif} type='image/avif' />
     <source srcSet={data.imgWebp} type='image/webp' />
     <img
       src={data.img}
       className={classNames(style.about__pic)}
+      alt={data.desc || 'Фотография интерьера паба'}
       onClick={() => handleIndexPhoto(pos)} />
-  </picture>;
+  </Reveal>;
 
 PhotoItem.propTypes = {
   data: PropTypes.object.isRequired,

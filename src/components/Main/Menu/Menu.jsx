@@ -6,12 +6,14 @@ import {
   MenuItem
 } from './MenuItem/MenuItem';
 
+import {Reveal} from '../../../UI/Reveal';
+
 export const Menu = () => (
   <article
     className={style.menu}
     id='menu'>
     <div className='container'>
-      <h2 className='title_size_2'>Меню</h2>
+      <Reveal as='h2' className='title_size_2'>Меню</Reveal>
 
       <ul className={style.menu__list}>
 

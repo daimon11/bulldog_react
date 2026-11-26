@@ -11,6 +11,8 @@ import {photos} from './PhotoItem/photoList';
 
 import {PhotoItem} from './PhotoItem/PhotoItem';
 
+import {Reveal} from '../../../UI/Reveal';
+
 export const Terrace = () => {
   const [selectedPhoto, setSelectedPhoto] = useState('');
 
@@ -56,7 +58,7 @@ export const Terrace = () => {
     <div
       className='container'>
 
-      <h2 className='title_size_2'>Летняя терраса</h2>
+      <Reveal as='h2' className='title_size_2'>Летняя терраса</Reveal>
       <div className={style.about__wrapper}>
 
 
@@ -96,12 +98,12 @@ export const Terrace = () => {
           className={style.about__description}>
           <div className={style.about__paragraf_wrapper}>
 
-            <p className={style.about__text}>
+            <Reveal className={style.about__text} delay={1}>
               Расслабьтесь на уютной террасе паба «Бульдог» с захватывающим панорамным видом на Мурманск и Кольский залив. Наша терраса открыта для гостей — здесь вы сможете прекрасно проверсти время в тёплое лето, любуясь красотами северного города.
-            </p>
-            <p className={style.about__text}>
+            </Reveal>
+            <Reveal className={style.about__text} delay={2}>
               У нас вы найдёте широкий выбор свежего разливного пива, классические блюда английской кухни, уютную обстановку и гостеприимный персонал.
-            </p>
+            </Reveal>
 
           </div>
         </div>

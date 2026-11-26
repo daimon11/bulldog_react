@@ -14,11 +14,11 @@ import ImgAlco from '../../../img/alco.jpg';
 import ImgAlcoWebp from '../../../img/alco.webp';
 import ImgAlcoAvif from '../../../img/alco.avif';
 
-import ImgBreakfast from '../../../img/summermenu.jpg';
-import ImgBreakfastWebp from '../../../img/summermenu.webp';
-import ImgBreakfastAvif from '../../../img/summermenu.avif';
-import ImgBreakfastWebp600 from '../../../img/summermenu_600.webp';
-import ImgBreakfastAvif600 from '../../../img/summermenu_600.avif';
+import ImgBreakfast from '../../../img/seasonalMenu.jpg';
+import ImgBreakfastWebp from '../../../img/seasonalMenu.webp';
+import ImgBreakfastAvif from '../../../img/seasonalMenu.avif';
+import ImgBreakfastWebp600 from '../../../img/seasonalMenu_600.webp';
+import ImgBreakfastAvif600 from '../../../img/seasonalMenu_600.avif';
 
 import ImgLunch from '../../../img/lunch.jpg';
 import ImgLunchWebp from '../../../img/lunch.webp';
@@ -36,7 +36,7 @@ import PdfBeer from '../../../pdf/beer.pdf';
 import PdfMenu from '../../../pdf/menu.pdf';
 import PdfAlco from '../../../pdf/alco.pdf';
 import PdfLunches from '../../../pdf/lunches.pdf';
-import PdfSummermenu from '../../../pdf/summermenu.pdf';
+import PdfSeasonalMenu from '../../../pdf/seasonalMenu.pdf';
 import PdfPizza from '../../../pdf/pizza.pdf';
 
 export const menuList = [
@@ -88,7 +88,7 @@ export const menuList = [
     srcSetAvif: ImgBreakfastAvif,
     srcSetWebp600: ImgBreakfastWebp600,
     srcSetAvif600: ImgBreakfastAvif600,
-    href: PdfSummermenu,
+    href: PdfSeasonalMenu,
     desc: 'Изображение стола с завтраком',
   },
   {

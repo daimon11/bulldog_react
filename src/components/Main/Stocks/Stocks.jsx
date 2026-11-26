@@ -1,5 +1,7 @@
 import style from './Stocks.module.scss';
 
+import {Reveal} from '../../../UI/Reveal';
+
 
 export const Stocks = () => <article className={style.stocks}>
   <div className='container'>
@@ -10,7 +12,7 @@ export const Stocks = () => <article className={style.stocks}>
 
       <ul
         className={style.stocks__list_left}>
-        <li
+        <Reveal as='li' mode='block'
           className={style.stocks__item}>
           <p
             className={style.stocks__item_title}>
@@ -20,9 +22,9 @@ export const Stocks = () => <article className={style.stocks}>
             className={style.stocks__item_text}>
             с 12.00 до 16.00
           </p>
-        </li>
+        </Reveal>
 
-        <li
+        <Reveal as='li' mode='block' delay={1}
           className={style.stocks__item}>
           <p
             className={style.stocks__item_title}>
@@ -32,9 +34,9 @@ export const Stocks = () => <article className={style.stocks}>
           <p
             className={style.stocks__item_text}>с 12.00 до 23.00
           </p>
-        </li>
+        </Reveal>
 
-        <li
+        <Reveal as='li' mode='block' delay={2}
           className={style.stocks__item}>
           <p
             className={style.stocks__item_title}>
@@ -44,20 +46,20 @@ export const Stocks = () => <article className={style.stocks}>
             className={style.stocks__item_text}>
             скидка от 30000 ₽
           </p>
-        </li>
+        </Reveal>
 
-        <li
+        <Reveal as='li' mode='block' delay={3}
           className={style.stocks__item}>
           <p
             className={style.stocks__item_title}>
             Подарочные сертификаты
           </p>
-        </li>
+        </Reveal>
       </ul>
 
       <ul
         className={style.stocks__list_right}>
-        <li
+        <Reveal as='li' mode='block'
           className={`${style['stocks__item']} 
             ${style['stocks__item--gap']}`}>
           <p
@@ -78,23 +80,23 @@ export const Stocks = () => <article className={style.stocks}>
             className={style.stocks__item_text}>
             по предварительной брони
           </p>
-        </li>
+        </Reveal>
 
-        <li
+        <Reveal as='li' mode='block' delay={1}
           className={style.stocks__item}>
           <p
             className={style.stocks__item_title}>
             Спортивные трансляции
           </p>
-        </li>
+        </Reveal>
 
-        <li
+        <Reveal as='li' mode='block' delay={2}
           className={style.stocks__item}>
           <p
             className={style.stocks__item_title}>
             Самый большой ассортимент напитков
           </p>
-        </li>
+        </Reveal>
       </ul>
     </div>
   </div>

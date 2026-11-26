@@ -1,6 +1,8 @@
 import style from './Footer.module.scss';
 import classNames from 'classnames';
 
+import {Reveal} from '../../UI/Reveal';
+
 
 export const Footer = () => {
   console.log();
@@ -8,12 +10,13 @@ export const Footer = () => {
   return (
     <footer className={style.footer}>
       <div className="container">
-        <h2 className={style.footer__title}>Контакты</h2>
+        <Reveal as='h2' className={style.footer__title}>Контакты</Reveal>
 
         <div className={style.footer__wrapper}>
           <div className={style.footer__contacts}>
 
-            <address className={style.footer__address}>
+            <Reveal as='address' mode='block' delay={1}
+              className={style.footer__address}>
 
               <a
                 className={classNames(style.footer__item_link, style['footer__item_link--tel'])}
@@ -30,9 +33,9 @@ export const Footer = () => {
                 target='_blank' rel="noreferrer"
               >info@bulldogpub.com</a>
 
-            </address>
+            </Reveal>
 
-            <ul
+            <Reveal as='ul' mode='block' delay={2}
               className={style.footer__social_links}>
               <li
                 className={style.footer__soc_item}>
@@ -53,11 +56,11 @@ export const Footer = () => {
                     style['footer__soc_link--type_teleg'])}
                   href="https://t.me/bulldogpubmurmansk" target="_blank" rel="noreferrer"></a>
               </li>
-            </ul>
+            </Reveal>
 
           </div>
 
-          <div
+          <Reveal mode='block' delay={3}
             className={style.footer__work_time}>
             <h3
               className={style.footer__work_time_title}
@@ -122,17 +125,18 @@ export const Footer = () => {
                 </tr>
               </tbody>
             </table>
-          </div>
+          </Reveal>
 
-          <iframe
+          <Reveal as='iframe' mode='block' delay={4}
             className={style.footer__mapFrame}
-            src="https://yandex.ru/map-widget/v1/?um=constructor%3Acd2223474e2ffb6460e3a939766fa31f753faacff0c4f42751af87d60f1b3131&amp;source=constructor"></iframe>
+            title='Карта с расположением паба Бульдог'
+            src="https://yandex.ru/map-widget/v1/?um=constructor%3Acd2223474e2ffb6460e3a939766fa31f753faacff0c4f42751af87d60f1b3131&amp;source=constructor"></Reveal>
 
-          <div
+          <Reveal mode='block' delay={5}
             className={style.footer__copyrigh}>
             <p
               className={style.footer__copyrigh_item}>&copy; BulldogPub, 2024</p>
-          </div>
+          </Reveal>
         </div>
       </div>
     </footer>
